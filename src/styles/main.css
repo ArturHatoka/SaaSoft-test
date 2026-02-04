@@ -1,0 +1,141 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Montserrat:wght@600;700&display=swap');
+
+:root {
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color: #1f2933;
+  background-color: #f5f0ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 80% -20%, rgba(239, 127, 99, 0.2), transparent 60%),
+    radial-gradient(900px 400px at -10% 10%, rgba(63, 122, 109, 0.22), transparent 55%),
+    #f5f0ea;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  padding-top: 48px;
+  padding-bottom: 64px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.panel {
+  padding: 32px;
+  border: 1px solid rgba(31, 58, 77, 0.1);
+  box-shadow: 0 24px 60px rgba(31, 58, 77, 0.12);
+  background: #ffffff;
+}
+
+.panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.panel__title {
+  font-family: 'Montserrat', 'IBM Plex Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #1f3a4d;
+}
+
+.panel__subtitle {
+  margin: 0;
+  color: rgba(31, 58, 77, 0.7);
+}
+
+.field-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(31, 58, 77, 0.7);
+  background: rgba(63, 122, 109, 0.08);
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.fields-header {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr 56px;
+  gap: 16px;
+  padding: 0 8px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(31, 58, 77, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.account-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 58, 77, 0.08);
+  background: #fffdfb;
+}
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 56px;
+  gap: 16px;
+  align-items: center;
+}
+
+.account-row > * {
+  min-width: 0;
+}
+
+.account-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-state {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px dashed rgba(31, 58, 77, 0.2);
+  text-align: center;
+  color: rgba(31, 58, 77, 0.7);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 1200px) {
+  .fields-header {
+    display: none;
+  }
+
+  .account-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .account-row {
+    grid-template-columns: 1fr;
+  }
+}
